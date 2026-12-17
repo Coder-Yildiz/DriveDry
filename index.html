@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DriveDry - Virginia Beach Tide &amp; Flood Check</title>
+  <meta name="description" content="Live NOAA tide data tells Virginia Beach drivers whether their low-lying route is at risk right now. Informational only, check weather.gov.">
+  <meta name="theme-color" content="#07111a">
+
+  <!-- These lines let iPhone users add the page to their Home Screen like an app -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DriveDry">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page" id="page" data-status="loading">
+
+    <!-- Top of the page -->
+    <header class="top">
+      <div>
+        <h1>Drive<span>Dry</span></h1>
+        <p class="tagline">Virginia Beach tide &amp; flood check</p>
+      </div>
+      <button id="refreshButton" type="button">Refresh</button>
+    </header>
+
+    <p class="disclaimer-bar">
+      Informational only, check <a href="https://www.weather.gov/akq/" target="_blank" rel="noopener">weather.gov</a>.
+    </p>
+
+    <!-- Route picker -->
+    <label for="areaSelect" class="small-label">Your route</label>
+    <select id="areaSelect"></select>
+    <p class="small-text" id="areaPlace"></p>
+
+    <!-- Big status card: green, yellow or red -->
+    <section class="card status-card" aria-live="polite">
+      <div class="signal" aria-hidden="true">
+        <span class="lamp lamp-red" id="lampRed"></span>
+        <span class="lamp lamp-yellow" id="lampYellow"></span>
+        <span class="lamp lamp-green" id="lampGreen"></span>
+      </div>
+      <div class="status-text">
+        <p class="small-label" id="routeName"></p>
+        <h2 id="statusWord">Loading...</h2>
+        <p id="statusMessage">Getting live data from NOAA...</p>
+      </div>
+    </section>
+
+    <!-- Warnings and notices -->
+    <p class="notice" id="notice" hidden></p>
+
+    <!-- Water level now and next high tide -->
+    <div class="two-boxes">
+      <div class="box">
+        <p class="small-label">Water now</p>
+        <p class="big" id="waterNow">--</p>
+        <p class="small-text" id="trend"></p>
+      </div>
+      <div class="box">
+        <p class="small-label">Next high tide</p>
+        <p class="big" id="nextHigh">--</p>
+        <p class="small-text" id="nextHighNote"></p>
+      </div>
+    </div>
+
+    <!-- "Safe again at" countdown goes in here (app.js fills it in) -->
+    <section class="box" id="outlook"></section>
+
+    <p class="small-text" id="triggerNote"></p>
+    <p class="small-text warning-text" id="areaWarning"></p>
+
+    <!-- Full disclaimer -->
+    <section class="disclaimer-card" role="note">
+      <p><strong>Informational only, check <a href="https://www.weather.gov/akq/" target="_blank" rel="noopener">weather.gov</a>.</strong></p>
+      <p>DriveDry reads one NOAA tide gauge and uses rough estimates for each route. It can't see rain, wind-driven water, or road closures. Never drive through flood water.</p>
+    </section>
+
+    <!-- 48-hour chart -->
+    <section class="card">
+      <h2>48-hour tide</h2>
+      <p class="small-text">Sewells Point, past 24 hours and next 24 hours. Heights are feet above MLLW (NOAA's zero line for tides). Times are Eastern.</p>
+      <ul class="legend">
+        <li><span class="swatch swatch-observed"></span> Observed</li>
+        <li><span class="swatch swatch-predicted"></span> NOAA predicted</li>
+        <li><span class="swatch swatch-estimate"></span> Estimate with today's extra water</li>
+      </ul>
+      <svg id="chart" viewBox="0 0 340 230" role="img" aria-label="48-hour tide chart"></svg>
+      <p class="small-text" id="chartInfo">Touch or drag across the chart to see exact values.</p>
+    </section>
+
+    <!-- All routes at a glance -->
+    <section class="card">
+      <h2>All routes</h2>
+      <p class="small-text">Tap a route to switch. Triggers are approximate.</p>
+      <ul id="routeList" class="route-list"></ul>
+    </section>
+
+    <!-- NOAA's official flood stages -->
+    <section class="card">
+      <h2>NOAA flood stages</h2>
+      <p class="small-text">Official National Weather Service stages for Sewells Point (station 8638610), in feet above MLLW. Every route trigger starts from one of these.</p>
+      <ul id="stageList" class="stage-list"></ul>
+      <p class="small-text"><a href="https://water.noaa.gov/gauges/swpv2" target="_blank" rel="noopener">NOAA gauge page</a></p>
+    </section>
+
+    <!-- Plain-English explanation -->
+    <section class="card">
+      <h2>How DriveDry decides</h2>
+      <ul class="how-list">
+        <li><strong>Red (At risk):</strong> the latest NOAA reading is at or above your route's trigger.</li>
+        <li><strong>Yellow (Watch):</strong> the water is within 0.5 ft of the trigger, or is forecast to reach it in the next 6 hours.</li>
+        <li><strong>Green (Clear):</strong> everything else.</li>
+        <li><strong>Triggers are approximate.</strong> Each one is a NOAA flood stage plus a rough guess. They are not measured road heights.</li>
+        <li><strong>Estimate line:</strong> NOAA's predictions only cover the normal tide. We add the extra water we see right now (observed minus predicted) and fade it to zero over 24 hours.</li>
+        <li><strong>Safe again at:</strong> the first time the estimate drops below the trigger, plus 30 minutes for roads to drain.</li>
+        <li><strong>Add to iPhone:</strong> open this page in Safari, tap Share, then Add to Home Screen.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p class="disclaimer-bar">Informational only, check <a href="https://www.weather.gov/akq/" target="_blank" rel="noopener">weather.gov</a>.</p>
+      <p class="small-text center">Data: <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610" target="_blank" rel="noopener">NOAA Tides &amp; Currents</a>, Sewells Point (8638610). DriveDry is a student project and is not connected to NOAA, the National Weather Service, or the City of Virginia Beach.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
