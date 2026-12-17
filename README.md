@@ -16,7 +16,9 @@ There are also `manifest.webmanifest` (lets iPhones add it to the Home Screen) a
 
 ## How to run it
 
-**Easiest:** double-click `index.html`. It opens in your browser and loads live data from NOAA. You need an internet connection.
+**Easiest:** Download project files to your computer and double-click `index.html`. It opens in your browser and loads live data from NOAA. You need an internet connection.
+
+You can also check working version on <https://drivedry.us>.
 
 If your browser blocks something when opening the file directly, run a tiny local server instead:
 
