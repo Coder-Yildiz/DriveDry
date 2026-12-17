@@ -114,9 +114,9 @@
     <section class="card">
       <h2>How DriveDry Decides</h2>
       <ul class="how-list">
-        <li><strong>Red (At risk):</strong> the latest NOAA reading is at or above your route's trigger.</li>
-        <li><strong>Yellow (Watch):</strong> the water is within 0.5 ft of the trigger, or is forecast to reach it in the next 6 hours.</li>
-        <li><strong>Green (Clear):</strong> everything else.</li>
+        <li><strong style="color: var(--red);">Red (At risk):</strong> the latest NOAA reading is at or above your route's trigger.</li>
+        <li><strong style="color: var(--yellow);">Yellow (Watch):</strong> the water is within 0.5 ft of the trigger, or is forecast to reach it in the next 6 hours.</li>
+        <li><strong style="color: var(--green);">Green (Clear):</strong> everything else.</li>
         <li><strong>Triggers are approximate.</strong> Each one is a NOAA flood stage plus a rough guess. They are not measured road heights.</li>
         <li><strong>Estimate line:</strong> NOAA's predictions only cover the normal tide. We add the extra water we see right now (observed minus predicted) and fade it to zero over 24 hours.</li>
         <li><strong>Safe again at:</strong> the first time the estimate drops below the trigger, plus 30 minutes for roads to drain.</li>
@@ -127,7 +127,7 @@
     <!-- Disclaimer -->
     <footer>
       <p class="disclaimer-bar">Informational only, check <a href="https://www.weather.gov/akq/" target="_blank" rel="noopener">weather.gov</a>.</p>
-      <p class="small-text center">Data: <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610" target="_blank" rel="noopener">NOAA Tides &amp; Currents</a>, Sewells Point (8638610). DriveDry is a student project and is not connected to NOAA, the National Weather Service, or the City of Virginia Beach.</p>
+      <p class="small-text center">Data: <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610" target="_blank" rel="noopener">NOAA Tides &amp; Currents</a>, Sewells Point (8638610). DriveDry is a student project and is not connected to NOAA, the National Weather Service, or the City of Virginia Beach. Source code can be found at <a href="https://github.com/DriveDry/DriveDry" target="_blank" rel="noopener">GitHub</a>.</p>
     </footer>
   </main>
 
