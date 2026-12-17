@@ -150,7 +150,7 @@ select {
   border-radius: 16px;
   background: var(--card);
   color: var(--text);
-  font-size: 16px;            /* 16px or bigger stops iPhone from zooming in */
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -205,7 +205,7 @@ select {
   color: #07111a;
   font-size: 24px;
   font-weight: 900;
-  opacity: 0.2;               /* dim when off */
+  opacity: 0.2;              
   transition: opacity 0.4s;
 }
 .lamp-red    { background: var(--red); }
