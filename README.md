@@ -1,4 +1,4 @@
-# DriveDry
+# DriveDry App
 
 DriveDry is a web app that tells Virginia Beach (US) drivers whether their low lying route is at risk of tidal flooding. It uses live NOAA tide data.
 
@@ -18,7 +18,7 @@ There are also `manifest.webmanifest` (lets iPhones add it to the Home Screen) a
 
 **Easiest:** Download project files to your computer and double-click `index.html`. It opens in your browser and loads live data from NOAA. You need an internet connection.
 
-You can also check working version on its website <https://drivedry.us>.
+You can also check working version on its web app <https://drivedry.us>.
 
 If your browser blocks something when opening the file directly, run a tiny local server instead:
 
@@ -81,3 +81,5 @@ Open `app.js` and look at the top:
 - "Safe again at" is an estimate. NOAA's tide table covers only the normal tide, so we add the extra water we see right now and fade it out over 24 hours.
 - NOAA's newest readings are preliminary (not quality-checked yet).
 - This is a student project and is not connected to NOAA, the National Weather Service, or the City of Virginia Beach.
+
+
