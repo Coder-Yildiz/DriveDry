@@ -1,6 +1,6 @@
 # DriveDry
 
-DriveDry is a web app that tells Virginia Beach drivers whether their low lying route is at risk of tidal flooding. It uses live NOAA tide data.
+DriveDry is a web app that tells Virginia Beach (US) drivers whether their low lying route is at risk of tidal flooding. It uses live NOAA tide data.
 
 > **Informational only, check [weather.gov](https://www.weather.gov/akq/).**
 
